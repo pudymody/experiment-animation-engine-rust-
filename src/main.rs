@@ -1,0 +1,15 @@
+mod animation;
+mod scene;
+mod types;
+mod widgets;
+
+fn main() {
+    let mut my_scene = scene::Scene::new(1920, 1080);
+
+    let mut rect = my_scene.rectangle();
+    my_scene.animate(&mut [rect.x(1920, 1000), rect.y(1080, 1000)]);
+
+    for f in my_scene.frames() {
+        println!("{:?}", f);
+    }
+}
