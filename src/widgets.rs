@@ -45,3 +45,11 @@ impl Rectangle {
 pub enum Widget {
     Rectangle(Rectangle),
 }
+
+impl Widget {
+    pub fn handle_frame(&mut self, frame: crate::animation::AnimationFrame) {
+        match self {
+            Widget::Rectangle(rec) => rec.handle_frame(frame),
+        }
+    }
+}

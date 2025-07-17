@@ -3,7 +3,8 @@ pub struct Scene {
     width: u64,
     height: u64,
 
-    objects: Vec<Vec<crate::widgets::Widget>>,
+    objects: Vec<crate::widgets::Widget>,
+    animations: Vec<Vec<crate::animation::AnimationFrame>>,
 }
 
 impl Scene {
@@ -12,7 +13,8 @@ impl Scene {
             width: width,
             height: height,
 
-            objects: vec![vec![]],
+            objects: vec![],
+            animations: vec![vec![]],
         };
     }
 
@@ -37,55 +39,65 @@ impl Scene {
     }
 
     pub fn update(&mut self, upd: crate::animation::AnimationFrame) {
-        let widget = self
-            .current_frame_mut()
-            .get_mut(upd.idx)
-            .expect("tried to get object with idx that doesnt exists");
-
-        match widget {
-            crate::widgets::Widget::Rectangle(rect) => rect.handle_frame(upd),
-        };
-    }
-
-    fn current_frame_mut(&mut self) -> &mut Vec<crate::widgets::Widget> {
-        return self
-            .objects
+        self.animations
             .last_mut()
-            .expect("tried to get current frame but objects is empty");
-    }
-
-    pub fn current_frame(&self) -> &Vec<crate::widgets::Widget> {
-        return self
-            .objects
-            .last()
-            .expect("tried to get current frame but objects is empty");
+            .expect("tried to get current frame but objects is empty")
+            .push(upd);
     }
 
     pub fn new_frame(&mut self) {
-        let current_frame = self.current_frame();
-        let mut new_frame: Vec<crate::widgets::Widget> = Vec::with_capacity(current_frame.len());
-
-        for o in current_frame {
-            new_frame.push(o.clone());
-        }
-        self.objects.push(new_frame);
-    }
-
-    pub fn frames(&self) -> &Vec<Vec<crate::widgets::Widget>> {
-        return &self.objects;
-    }
-
-    pub fn num_frames(&self) -> usize {
-        return self.objects.len();
+        self.animations.push(Vec::new())
     }
 
     pub fn rectangle(&mut self) -> crate::widgets::Rectangle {
-        let current_frame = self.current_frame_mut();
-
-        let idx = current_frame.len();
-        current_frame.push(crate::widgets::Widget::Rectangle(
+        let idx = self.objects.len();
+        self.objects.push(crate::widgets::Widget::Rectangle(
             crate::widgets::Rectangle::new(idx),
         ));
         return crate::widgets::Rectangle::new(idx);
+    }
+}
+
+pub struct Player<'a> {
+    current_frame: usize,
+    objects: Vec<crate::widgets::Widget>,
+    scene: &'a Scene,
+}
+
+impl<'a> Player<'a> {
+    pub fn new(scene: &'a Scene) -> Self {
+        return Player {
+            scene: scene,
+            current_frame: 0,
+            objects: scene.objects.clone(),
+        };
+    }
+    pub fn num_frames(&self) -> usize {
+        return self.scene.animations.len();
+    }
+
+    pub fn next_frame(&mut self) -> Option<&Vec<crate::widgets::Widget>> {
+        if self.current_frame == 0 {
+            self.current_frame += 1;
+            return Some(&self.objects);
+        }
+
+        if self.current_frame >= self.scene.animations.len() {
+            return None;
+        }
+
+        match self.scene.animations.get(self.current_frame) {
+            None => None,
+            Some(animations) => {
+                for a in animations {
+                    self.objects
+                        .get_mut(a.idx)
+                        .expect("tried to get object with an id that doesnt exist")
+                        .handle_frame(*a);
+                }
+                self.current_frame += 1;
+                return Some(&self.objects);
+            }
+        }
     }
 }

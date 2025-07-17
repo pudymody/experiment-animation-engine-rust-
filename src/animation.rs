@@ -1,4 +1,4 @@
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Copy)]
 pub enum Value {
     Number(u64),
 }
@@ -11,7 +11,7 @@ impl Into<u64> for Value {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 pub struct AnimationFrame {
     pub idx: crate::types::Idx,
     pub field: &'static str,

@@ -9,7 +9,8 @@ fn main() {
     let mut rect = my_scene.rectangle();
     my_scene.animate(&mut [rect.x(1920, 1000), rect.y(1080, 1000)]);
 
-    for f in my_scene.frames() {
-        println!("{:?}", f);
+    let mut player = scene::Player::new(&my_scene);
+    while let Some(f) = player.next_frame() {
+        println!("{:?}", f)
     }
 }
