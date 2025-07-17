@@ -33,10 +33,10 @@ impl Rectangle {
     }
 
     pub fn handle_frame(&mut self, frame: crate::animation::AnimationFrame) {
-        match frame.field {
-            FIELD_X => self.x = frame.value.into(),
-            FIELD_Y => self.y = frame.value.into(),
-            _ => panic!("Invalid field name ({:?}) for rectangle", frame.field),
+        match frame.field() {
+            FIELD_X => self.x = frame.value().into(),
+            FIELD_Y => self.y = frame.value().into(),
+            _ => panic!("Invalid field name ({:?}) for rectangle", frame.field()),
         }
     }
 }

@@ -3,8 +3,8 @@ pub struct Scene {
     width: u64,
     height: u64,
 
-    pub objects: Vec<crate::widgets::Widget>,
-    pub animations: Vec<Vec<crate::animation::AnimationFrame>>,
+    objects: Vec<crate::widgets::Widget>,
+    animations: Vec<Vec<crate::animation::AnimationFrame>>,
 }
 
 impl Scene {
@@ -16,6 +16,22 @@ impl Scene {
             objects: vec![],
             animations: vec![vec![]],
         };
+    }
+
+    pub fn width(&self) -> u64 {
+        return self.width;
+    }
+
+    pub fn height(&self) -> u64 {
+        return self.height;
+    }
+
+    pub fn objects(&self) -> &Vec<crate::widgets::Widget> {
+        return &self.objects;
+    }
+
+    pub fn frames(&self) -> &Vec<Vec<crate::animation::AnimationFrame>> {
+        return &self.animations;
     }
 
     pub fn animate(&mut self, upds: &mut [crate::animation::Animation]) {

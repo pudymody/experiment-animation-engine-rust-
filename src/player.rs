@@ -9,11 +9,20 @@ impl<'a> Player<'a> {
         return Player {
             scene: scene,
             current_frame: 0,
-            objects: scene.objects.clone(),
+            objects: scene.objects().clone(),
         };
     }
+
+    pub fn width(&self) -> u64 {
+        return self.scene.width();
+    }
+
+    pub fn height(&self) -> u64 {
+        return self.scene.height();
+    }
+
     pub fn num_frames(&self) -> usize {
-        return self.scene.animations.len();
+        return self.scene.frames().len();
     }
 
     pub fn next_frame(&mut self) -> Option<&Vec<crate::widgets::Widget>> {
@@ -22,16 +31,16 @@ impl<'a> Player<'a> {
             return Some(&self.objects);
         }
 
-        if self.current_frame >= self.scene.animations.len() {
+        if self.current_frame >= self.num_frames() {
             return None;
         }
 
-        match self.scene.animations.get(self.current_frame) {
+        match self.scene.frames().get(self.current_frame) {
             None => None,
             Some(animations) => {
                 for a in animations {
                     self.objects
-                        .get_mut(a.idx)
+                        .get_mut(a.id())
                         .expect("tried to get object with an id that doesnt exist")
                         .handle_frame(*a);
                 }

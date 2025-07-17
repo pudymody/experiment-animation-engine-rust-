@@ -13,9 +13,23 @@ impl Into<u64> for Value {
 
 #[derive(Debug, Clone, Copy)]
 pub struct AnimationFrame {
-    pub idx: crate::types::Idx,
-    pub field: &'static str,
-    pub value: Value,
+    idx: crate::types::Idx,
+    field: &'static str,
+    value: Value,
+}
+
+impl AnimationFrame {
+    pub fn id(&self) -> crate::types::Idx {
+        return self.idx;
+    }
+
+    pub fn field(&self) -> &'static str {
+        return self.field;
+    }
+
+    pub fn value(&self) -> Value {
+        return self.value;
+    }
 }
 
 pub type Easing = fn(f64) -> f64;
