@@ -39,7 +39,6 @@ pub struct Animation {
     idx: crate::types::Idx,
     from: u64,
 
-    duration_ms: u64,
     fps: u64,
 
     easing: Easing,
@@ -52,6 +51,22 @@ pub struct Animation {
     range: u64,
 }
 
+pub struct AnimationOptions {
+    pub easing: Option<Easing>,
+    pub step: Option<Step>,
+    pub fps: Option<u64>,
+}
+
+impl Default for AnimationOptions {
+    fn default() -> AnimationOptions {
+        return AnimationOptions {
+            easing: Some(easing_linear),
+            step: Some(step_interpolate),
+            fps: Some(60),
+        };
+    }
+}
+
 impl Animation {
     pub fn new(
         idx: crate::types::Idx,
@@ -59,54 +74,23 @@ impl Animation {
         from: u64,
         to: u64,
         duration_ms: u64,
+        opts: Option<AnimationOptions>,
     ) -> Self {
-        let default = Animation::default();
+        let options = opts.unwrap_or_default();
+        let fps = options.fps.unwrap_or(60);
+        let easing = options.easing.unwrap_or(easing_linear);
+        let step = options.step.unwrap_or(step_interpolate);
+
         return Animation {
             idx: idx,
             from: from,
             field: field,
             current: 0,
-            duration_ms: duration_ms,
-            total: (duration_ms * default.fps) / 1000,
+            fps: fps,
+            total: (duration_ms * fps) / 1000,
             range: to - from,
-
-            ..default
-        };
-    }
-
-    pub fn easing(&mut self, ease: Easing) -> &mut Self {
-        self.easing = ease;
-        return self;
-    }
-
-    pub fn step(&mut self, step: Step) -> &mut Self {
-        self.step = step;
-        return self;
-    }
-
-    pub fn fps(&mut self, fps: u64) -> &mut Self {
-        self.fps = fps;
-        self.total = (self.duration_ms * fps) / 1000;
-        return self;
-    }
-}
-
-impl Default for Animation {
-    fn default() -> Self {
-        return Animation {
-            idx: 0,
-            from: 0,
-
-            duration_ms: 0,
-            fps: 60,
-
-            easing: easing_linear,
-            step: step_interpolate,
-
-            field: "",
-            current: 0,
-            total: 0,
-            range: 0,
+            easing: easing,
+            step: step,
         };
     }
 }

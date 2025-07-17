@@ -24,12 +24,22 @@ impl Rectangle {
         };
     }
 
-    pub fn x(&mut self, to: u64, duration_ms: u64) -> crate::animation::Animation {
-        return crate::animation::Animation::new(self.idx, FIELD_X, self.x, to, duration_ms);
+    pub fn x(
+        &mut self,
+        to: u64,
+        duration_ms: u64,
+        opts: Option<crate::animation::AnimationOptions>,
+    ) -> crate::animation::Animation {
+        return crate::animation::Animation::new(self.idx, FIELD_X, self.x, to, duration_ms, opts);
     }
 
-    pub fn y(&mut self, to: u64, duration_ms: u64) -> crate::animation::Animation {
-        return crate::animation::Animation::new(self.idx, FIELD_Y, self.y, to, duration_ms);
+    pub fn y(
+        &mut self,
+        to: u64,
+        duration_ms: u64,
+        opts: Option<crate::animation::AnimationOptions>,
+    ) -> crate::animation::Animation {
+        return crate::animation::Animation::new(self.idx, FIELD_Y, self.y, to, duration_ms, opts);
     }
 
     pub fn handle_frame(&mut self, frame: crate::animation::AnimationFrame) {
