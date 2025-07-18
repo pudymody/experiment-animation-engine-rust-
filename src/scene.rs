@@ -54,6 +54,12 @@ impl Scene {
         }
     }
 
+    pub fn wait(&mut self, duration_ms: u64) {
+        for _ in crate::animation::Animation::new(0, "", 0, 1, duration_ms, None) {
+            self.new_frame();
+        }
+    }
+
     pub fn update(&mut self, upd: crate::animation::AnimationFrame) {
         self.animations
             .last_mut()
