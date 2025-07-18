@@ -13,6 +13,9 @@ fn main() {
 
     let mut player = player::ForwardPlayer::new(&my_scene);
 
-    let mut exporter = exporter::ExporterSkia::new(&mut player);
-    exporter.export();
+    let mut exporter = exporter::ExporterTinySkia::new(&mut player);
+    match exporter.export() {
+        Ok(_) => {}
+        Err(err) => println!("{}", err),
+    }
 }

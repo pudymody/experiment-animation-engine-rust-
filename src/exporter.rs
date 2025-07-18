@@ -1,12 +1,12 @@
 use std::io::Write;
 
-pub struct ExporterSkia<'a> {
+pub struct ExporterTinySkia<'a> {
     player: &'a mut crate::player::ForwardPlayer<'a>,
     skia: tiny_skia::Pixmap,
     current_frame: u64,
 }
 
-impl<'a> ExporterSkia<'a> {
+impl<'a> ExporterTinySkia<'a> {
     pub fn new(player: &'a mut crate::player::ForwardPlayer<'a>) -> Self {
         let pixmap = tiny_skia::Pixmap::new(
             player.width().try_into().unwrap(),
@@ -14,14 +14,14 @@ impl<'a> ExporterSkia<'a> {
         )
         .unwrap();
 
-        return ExporterSkia {
+        return ExporterTinySkia {
             player: player,
             skia: pixmap,
             current_frame: 0,
         };
     }
 
-    pub fn export(&mut self) {
+    pub fn export(&mut self) -> Result<(), String> {
         let size_arg = format!("{}x{}", self.player.width(), self.player.height());
         let mut ffmpeg = std::process::Command::new("ffmpeg")
             .args(["-hide_banner", "-loglevel", "error"])
@@ -37,11 +37,8 @@ impl<'a> ExporterSkia<'a> {
             .arg("out.mp4")
             .stdin(std::process::Stdio::piped())
             .spawn()
-            .expect("could not launch ffmpeg");
-        let mut ffmpeg_stdin = ffmpeg
-            .stdin
-            .as_ref()
-            .expect("could not get stdin of ffmpeg");
+            .map_err(|err| err.to_string())?;
+        let mut ffmpeg_stdin = ffmpeg.stdin.as_ref().ok_or("could not get ffmpeg stdin")?;
         let mut writer = std::io::BufWriter::new(&mut ffmpeg_stdin);
 
         while let Some(f) = self.player.next_frame() {
@@ -58,7 +55,7 @@ impl<'a> ExporterSkia<'a> {
                             rect.width as f32,
                             rect.height as f32,
                         )
-                        .expect("could not build rect");
+                        .ok_or("could not build rect")?;
 
                         self.skia.fill_rect(
                             skia_rect,
@@ -71,12 +68,17 @@ impl<'a> ExporterSkia<'a> {
 
                 writer
                     .write_all(self.skia.data())
-                    .expect("could not write frame");
+                    .map_err(|err| err.to_string())?
             }
             self.current_frame += 1;
         }
 
         drop(writer);
-        ffmpeg.wait().expect("could not close ffmpeg");
+        let exit_code = ffmpeg.wait().map_err(|err| err.to_string())?;
+        if exit_code.success() {
+            return Ok(());
+        } else {
+            return Err(String::from("ffmpeg exited with status code not 0"));
+        }
     }
 }
