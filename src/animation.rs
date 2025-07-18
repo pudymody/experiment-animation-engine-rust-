@@ -98,23 +98,14 @@ impl Animation {
 impl Iterator for Animation {
     type Item = AnimationFrame;
     fn next(&mut self) -> Option<Self::Item> {
-        if self.current == 0 {
-            self.current += 1;
-            return Some(AnimationFrame {
-                idx: self.idx,
-                field: self.field,
-                value: Value::Number(self.from),
-            });
-        }
-
-        if self.current >= self.total {
+        if self.current > self.total {
             return None;
         }
 
-        self.current += 1;
         let ease = (self.easing)(self.current as f64 / self.fps as f64);
         let value = (self.step)(self.from, ease, self.range);
 
+        self.current += 1;
         return Some(AnimationFrame {
             idx: self.idx,
             field: self.field,
