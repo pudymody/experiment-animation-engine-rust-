@@ -1,5 +1,7 @@
 const FIELD_X: &str = "x";
 const FIELD_Y: &str = "y";
+const FIELD_WIDTH: &str = "width";
+const FIELD_HEIGHT: &str = "height";
 
 #[derive(Clone, Debug)]
 pub struct Rectangle {
@@ -60,10 +62,59 @@ impl Rectangle {
         return anim;
     }
 
+    pub fn animate_width(
+        &mut self,
+        to: u64,
+        duration_ms: u64,
+        opts: Option<crate::animation::AnimationOptions>,
+    ) -> crate::animation::Animation {
+        let anim = crate::animation::Animation::new(
+            self.idx,
+            FIELD_WIDTH,
+            self.width,
+            to,
+            duration_ms,
+            opts,
+        );
+        self.width = to;
+        return anim;
+    }
+
+    pub fn set_width(&mut self, to: u64) -> crate::animation::AnimationFrame {
+        let anim = crate::animation::AnimationFrame::new(self.idx, FIELD_WIDTH, to);
+        self.width = to;
+        return anim;
+    }
+
+    pub fn animate_height(
+        &mut self,
+        to: u64,
+        duration_ms: u64,
+        opts: Option<crate::animation::AnimationOptions>,
+    ) -> crate::animation::Animation {
+        let anim = crate::animation::Animation::new(
+            self.idx,
+            FIELD_HEIGHT,
+            self.height,
+            to,
+            duration_ms,
+            opts,
+        );
+        self.height = to;
+        return anim;
+    }
+
+    pub fn set_height(&mut self, to: u64) -> crate::animation::AnimationFrame {
+        let anim = crate::animation::AnimationFrame::new(self.idx, FIELD_HEIGHT, to);
+        self.height = to;
+        return anim;
+    }
     pub fn handle_frame(&mut self, frame: crate::animation::AnimationFrame) {
         match frame.field() {
             FIELD_X => self.x = frame.value().into(),
             FIELD_Y => self.y = frame.value().into(),
+            FIELD_WIDTH => self.width = frame.value().into(),
+            FIELD_HEIGHT => self.height = frame.value().into(),
             _ => panic!("Invalid field name ({:?}) for rectangle", frame.field()),
         }
     }
