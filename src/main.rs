@@ -25,7 +25,7 @@ fn main() {
             gap,
             1000,
             Some(crate::animation::AnimationOptions {
-                easing: None,
+                easing: Some(ezing::cubic_inout),
                 step: None,
                 fps: None,
                 delay_ms: Some(250 * i),
