@@ -26,12 +26,7 @@ impl<'a> ForwardPlayer<'a> {
     }
 
     pub fn next_frame(&mut self) -> Option<&Vec<crate::widgets::Widget>> {
-        if self.current_frame == 0 {
-            self.current_frame += 1;
-            return Some(&self.objects);
-        }
-
-        if self.current_frame >= self.num_frames() {
+        if self.current_frame > self.num_frames() {
             return None;
         }
 
