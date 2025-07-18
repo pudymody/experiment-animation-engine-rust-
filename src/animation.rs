@@ -33,7 +33,7 @@ impl AnimationFrame {
 }
 
 pub type Easing = fn(f64) -> f64;
-pub type Step = fn(from: u64, easing: f64, range: u64) -> u64;
+pub type Step = fn(from: u64, easing: f64, range: i64) -> u64;
 
 pub struct Animation {
     idx: crate::types::Idx,
@@ -48,7 +48,7 @@ pub struct Animation {
 
     current: u64,
     total: u64,
-    range: u64,
+    range: i64,
 }
 
 pub struct AnimationOptions {
@@ -88,7 +88,7 @@ impl Animation {
             current: 0,
             fps: fps,
             total: (duration_ms * fps) / 1000,
-            range: to - from,
+            range: to as i64 - from as i64,
             easing: easing,
             step: step,
         };
@@ -114,7 +114,7 @@ impl Iterator for Animation {
     }
 }
 
-fn step_interpolate(from: u64, easing: f64, range: u64) -> u64 {
+fn step_interpolate(from: u64, easing: f64, range: i64) -> u64 {
     return ((from as f64) + easing * (range as f64)) as u64;
 }
 
