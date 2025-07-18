@@ -65,11 +65,10 @@ impl<'a> ExporterTinySkia<'a> {
                         );
                     }
                 }
-
-                writer
-                    .write_all(self.skia.data())
-                    .map_err(|err| err.to_string())?
             }
+            writer
+                .write_all(self.skia.data())
+                .map_err(|err| err.to_string())?;
             self.current_frame += 1;
         }
 
