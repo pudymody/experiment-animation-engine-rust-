@@ -1,13 +1,13 @@
 use std::io::Write;
 
 pub struct ExporterTinySkia<'a> {
-    player: &'a mut crate::player::ForwardPlayer<'a>,
+    player: &'a mut engine::player::ForwardPlayer<'a>,
     skia: tiny_skia::Pixmap,
     current_frame: u64,
 }
 
 impl<'a> ExporterTinySkia<'a> {
-    pub fn new(player: &'a mut crate::player::ForwardPlayer<'a>) -> Self {
+    pub fn new(player: &'a mut engine::player::ForwardPlayer<'a>) -> Self {
         let pixmap = tiny_skia::Pixmap::new(
             player.width().try_into().unwrap(),
             player.height().try_into().unwrap(),
@@ -45,7 +45,7 @@ impl<'a> ExporterTinySkia<'a> {
             self.skia.fill(tiny_skia::Color::WHITE);
             for w in f {
                 match w {
-                    crate::widgets::Widget::Rectangle(rect) => {
+                    engine::widgets::Widget::Rectangle(rect) => {
                         let mut paint = tiny_skia::Paint::default();
                         paint.set_color(tiny_skia::Color::BLACK);
 
@@ -79,5 +79,16 @@ impl<'a> ExporterTinySkia<'a> {
         } else {
             return Err(String::from("ffmpeg exited with status code not 0"));
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn it_works() {
+        let result = 2 + 2;
+        assert_eq!(result, 4);
     }
 }

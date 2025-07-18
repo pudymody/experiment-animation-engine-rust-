@@ -54,10 +54,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "experiment-animation-engine-rust"
+name = "engine"
+version = "0.1.0"
+
+[[package]]
+name = "example"
 version = "0.1.0"
 dependencies = [
+ "engine",
+ "exporter_tinyskia",
  "ezing",
+]
+
+[[package]]
+name = "exporter_tinyskia"
+version = "0.1.0"
+dependencies = [
+ "engine",
  "tiny-skia",
 ]
 

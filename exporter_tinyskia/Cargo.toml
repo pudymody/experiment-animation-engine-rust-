@@ -1,0 +1,8 @@
+[package]
+name = "exporter_tinyskia"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+engine = { path = "../engine" }
+tiny-skia = "0.11.4"

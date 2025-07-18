@@ -1,20 +1,13 @@
-mod animation;
-mod exporter;
-mod player;
-mod scene;
-mod types;
-mod widgets;
-
 fn main() {
-    let mut my_scene = scene::Scene::new(1920, 1080);
+    let mut my_scene = engine::scene::Scene::new(1920, 1080);
 
     let total = 5;
     let gap = 10;
     let rect_width: u64 = (my_scene.width() - (total + 1) * gap) / total;
-    let mut animations: Vec<crate::animation::Animation> = Vec::with_capacity(total as usize);
+    let mut animations: Vec<engine::animation::Animation> = Vec::with_capacity(total as usize);
 
     for i in 0..total {
-        let mut rect = crate::widgets::Rectangle::default();
+        let mut rect = engine::widgets::Rectangle::default();
         rect.width = rect_width;
         rect.height = 200;
         rect.y = 1080 - gap - rect.height;
@@ -24,7 +17,7 @@ fn main() {
         animations.push(rect.animate_y(
             gap,
             1000,
-            Some(crate::animation::AnimationOptions {
+            Some(engine::animation::AnimationOptions {
                 easing: Some(ezing::cubic_inout),
                 step: None,
                 fps: None,
@@ -69,9 +62,9 @@ fn main() {
     //     rect.animate_y(0, 1000, None),
     // ]);
 
-    let mut player = player::ForwardPlayer::new(&my_scene);
+    let mut player = engine::player::ForwardPlayer::new(&my_scene);
 
-    let mut exporter = exporter::ExporterTinySkia::new(&mut player);
+    let mut exporter = exporter_tinyskia::ExporterTinySkia::new(&mut player);
     match exporter.export() {
         Ok(_) => {}
         Err(err) => println!("{}", err),
