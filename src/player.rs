@@ -9,7 +9,7 @@ impl<'a> ForwardPlayer<'a> {
         return ForwardPlayer {
             scene: scene,
             current_frame: 0,
-            objects: scene.objects().clone(),
+            objects: Vec::with_capacity(scene.count_objects()),
         };
     }
 
@@ -34,10 +34,18 @@ impl<'a> ForwardPlayer<'a> {
             None => None,
             Some(animations) => {
                 for a in animations {
-                    self.objects
-                        .get_mut(a.id())
-                        .expect("tried to get object with an id that doesnt exist")
-                        .handle_frame(*a);
+                    match a {
+                        crate::scene::Action::Animate(a) => {
+                            self.objects
+                                .get_mut(a.id())
+                                .expect("tried to get object with an id that doesnt exist")
+                                .handle_frame(*a);
+                        }
+
+                        crate::scene::Action::Create(obj) => {
+                            self.objects.push(obj.clone());
+                        }
+                    }
                 }
                 self.current_frame += 1;
                 return Some(&self.objects);

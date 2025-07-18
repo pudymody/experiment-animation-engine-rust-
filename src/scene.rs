@@ -3,8 +3,14 @@ pub struct Scene {
     width: u64,
     height: u64,
 
-    objects: Vec<crate::widgets::Widget>,
-    animations: Vec<Vec<crate::animation::AnimationFrame>>,
+    idx: crate::types::Idx,
+    animations: Vec<Vec<Action>>,
+}
+
+#[derive(Debug)]
+pub enum Action {
+    Animate(crate::animation::AnimationFrame),
+    Create(crate::widgets::Widget),
 }
 
 impl Scene {
@@ -12,8 +18,8 @@ impl Scene {
         return Scene {
             width: width,
             height: height,
+            idx: 0,
 
-            objects: vec![],
             animations: vec![vec![]],
         };
     }
@@ -26,12 +32,12 @@ impl Scene {
         return self.height;
     }
 
-    pub fn objects(&self) -> &Vec<crate::widgets::Widget> {
-        return &self.objects;
+    pub fn frames(&self) -> &Vec<Vec<Action>> {
+        return &self.animations;
     }
 
-    pub fn frames(&self) -> &Vec<Vec<crate::animation::AnimationFrame>> {
-        return &self.animations;
+    pub fn count_objects(&self) -> usize {
+        return self.idx;
     }
 
     pub fn animate(&mut self, upds: &mut [crate::animation::Animation]) {
@@ -64,18 +70,23 @@ impl Scene {
         self.animations
             .last_mut()
             .expect("tried to get current frame but objects is empty")
-            .push(upd);
+            .push(Action::Animate(upd));
     }
 
     pub fn new_frame(&mut self) {
         self.animations.push(Vec::new())
     }
 
-    pub fn rectangle(&mut self) -> crate::widgets::Rectangle {
-        let idx = self.objects.len();
-        self.objects.push(crate::widgets::Widget::Rectangle(
-            crate::widgets::Rectangle::new(idx),
-        ));
-        return crate::widgets::Rectangle::new(idx);
+    pub fn add_rectangle(&mut self, rect: &mut crate::widgets::Rectangle) {
+        let idx = self.idx;
+        rect.idx = idx;
+        self.idx += 1;
+
+        self.animations
+            .last_mut()
+            .expect("tried to get current frame but objects is empty")
+            .push(Action::Create(crate::widgets::Widget::Rectangle(
+                rect.clone(),
+            )));
     }
 }
