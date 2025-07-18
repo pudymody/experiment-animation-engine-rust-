@@ -1,4 +1,5 @@
 mod animation;
+mod exporter;
 mod player;
 mod scene;
 mod types;
@@ -8,10 +9,10 @@ fn main() {
     let mut my_scene = scene::Scene::new(1920, 1080);
 
     let mut rect = my_scene.rectangle();
-    my_scene.animate(&mut [rect.x(1920, 1000, None), rect.y(1080, 1000, None)]);
+    my_scene.animate(&mut [rect.x(1900, 1000, None), rect.y(1060, 1000, None)]);
 
-    let mut player = player::Player::new(&my_scene);
-    while let Some(f) = player.next_frame() {
-        println!("{:?}", f)
-    }
+    let mut player = player::ForwardPlayer::new(&my_scene);
+
+    let mut exporter = exporter::ExporterSkia::new(&mut player);
+    exporter.export();
 }

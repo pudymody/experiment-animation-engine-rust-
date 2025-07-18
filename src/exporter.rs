@@ -1,0 +1,82 @@
+use std::io::Write;
+
+pub struct ExporterSkia<'a> {
+    player: &'a mut crate::player::ForwardPlayer<'a>,
+    skia: tiny_skia::Pixmap,
+    current_frame: u64,
+}
+
+impl<'a> ExporterSkia<'a> {
+    pub fn new(player: &'a mut crate::player::ForwardPlayer<'a>) -> Self {
+        let pixmap = tiny_skia::Pixmap::new(
+            player.width().try_into().unwrap(),
+            player.height().try_into().unwrap(),
+        )
+        .unwrap();
+
+        return ExporterSkia {
+            player: player,
+            skia: pixmap,
+            current_frame: 0,
+        };
+    }
+
+    pub fn export(&mut self) {
+        let size_arg = format!("{}x{}", self.player.width(), self.player.height());
+        let mut ffmpeg = std::process::Command::new("ffmpeg")
+            .args(["-hide_banner", "-loglevel", "error"])
+            .args(["-f", "rawvideo"])
+            .args(["-pix_fmt", "rgba"])
+            .args(["-s", size_arg.as_str()])
+            .args(["-framerate", "60"])
+            .args(["-i", "pipe:0"])
+            .args(["-codec:v", "libx264"])
+            .args(["-crf", "22"])
+            .args(["-profile:v", "high"])
+            .args(["-pix_fmt", "yuv420p"])
+            .arg("out.mp4")
+            .stdin(std::process::Stdio::piped())
+            .spawn()
+            .expect("could not launch ffmpeg");
+        let mut ffmpeg_stdin = ffmpeg
+            .stdin
+            .as_ref()
+            .expect("could not get stdin of ffmpeg");
+        let mut writer = std::io::BufWriter::new(&mut ffmpeg_stdin);
+
+        while let Some(f) = self.player.next_frame() {
+            self.skia.fill(tiny_skia::Color::WHITE);
+            for w in f {
+                match w {
+                    crate::widgets::Widget::Rectangle(rect) => {
+                        let mut paint = tiny_skia::Paint::default();
+                        paint.set_color(tiny_skia::Color::BLACK);
+
+                        let skia_rect = tiny_skia::Rect::from_xywh(
+                            rect.x as f32,
+                            rect.y as f32,
+                            rect.width as f32,
+                            rect.height as f32,
+                        )
+                        .expect("could not build rect");
+
+                        self.skia.fill_rect(
+                            skia_rect,
+                            &paint,
+                            tiny_skia::Transform::identity(),
+                            None,
+                        );
+                    }
+                }
+
+                writer
+                    .write_all(self.skia.data())
+                    .expect("could not write frame");
+            }
+            self.current_frame += 1;
+        }
+
+        drop(writer);
+        ffmpeg.wait().expect("could not close ffmpeg");
+    }
+}

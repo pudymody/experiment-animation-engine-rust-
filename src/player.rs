@@ -1,12 +1,12 @@
-pub struct Player<'a> {
+pub struct ForwardPlayer<'a> {
     current_frame: usize,
     objects: Vec<crate::widgets::Widget>,
     scene: &'a crate::scene::Scene,
 }
 
-impl<'a> Player<'a> {
+impl<'a> ForwardPlayer<'a> {
     pub fn new(scene: &'a crate::scene::Scene) -> Self {
-        return Player {
+        return ForwardPlayer {
             scene: scene,
             current_frame: 0,
             objects: scene.objects().clone(),
