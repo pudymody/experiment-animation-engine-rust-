@@ -48,6 +48,8 @@ pub struct Animation {
 
     current: u64,
     total: u64,
+    current_delay: u64,
+    total_delay: u64,
     range: i64,
 }
 
@@ -55,6 +57,7 @@ pub struct AnimationOptions {
     pub easing: Option<Easing>,
     pub step: Option<Step>,
     pub fps: Option<u64>,
+    pub delay_ms: Option<u64>,
 }
 
 impl Default for AnimationOptions {
@@ -63,6 +66,7 @@ impl Default for AnimationOptions {
             easing: Some(easing_linear),
             step: Some(step_interpolate),
             fps: Some(60),
+            delay_ms: Some(0),
         };
     }
 }
@@ -78,6 +82,7 @@ impl Animation {
     ) -> Self {
         let options = opts.unwrap_or_default();
         let fps = options.fps.unwrap_or(60);
+        let delay_ms = options.delay_ms.unwrap_or(0);
         let easing = options.easing.unwrap_or(easing_linear);
         let step = options.step.unwrap_or(step_interpolate);
 
@@ -88,6 +93,8 @@ impl Animation {
             current: 0,
             fps: fps,
             total: (duration_ms * fps) / 1000,
+            current_delay: 0,
+            total_delay: (delay_ms * fps) / 1000,
             range: to as i64 - from as i64,
             easing: easing,
             step: step,
@@ -98,6 +105,15 @@ impl Animation {
 impl Iterator for Animation {
     type Item = AnimationFrame;
     fn next(&mut self) -> Option<Self::Item> {
+        if self.current_delay < self.total_delay {
+            self.current_delay += 1;
+            return Some(AnimationFrame {
+                idx: self.idx,
+                field: self.field,
+                value: Value::Number(self.from),
+            });
+        }
+
         if self.current >= self.total {
             return None;
         }
