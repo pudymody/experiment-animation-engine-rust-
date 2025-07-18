@@ -19,6 +19,13 @@ pub struct AnimationFrame {
 }
 
 impl AnimationFrame {
+    pub fn new(idx: crate::types::Idx, field: &'static str, value: u64) -> Self {
+        return AnimationFrame {
+            idx: idx,
+            field: field,
+            value: Value::Number(value),
+        };
+    }
     pub fn id(&self) -> crate::types::Idx {
         return self.idx;
     }

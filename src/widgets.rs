@@ -24,22 +24,40 @@ impl Rectangle {
         };
     }
 
-    pub fn x(
+    pub fn animate_x(
         &mut self,
         to: u64,
         duration_ms: u64,
         opts: Option<crate::animation::AnimationOptions>,
     ) -> crate::animation::Animation {
-        return crate::animation::Animation::new(self.idx, FIELD_X, self.x, to, duration_ms, opts);
+        let anim =
+            crate::animation::Animation::new(self.idx, FIELD_X, self.x, to, duration_ms, opts);
+        self.x = to;
+        return anim;
     }
 
-    pub fn y(
+    pub fn set_x(&mut self, to: u64) -> crate::animation::AnimationFrame {
+        let anim = crate::animation::AnimationFrame::new(self.idx, FIELD_X, to);
+        self.x = to;
+        return anim;
+    }
+
+    pub fn animate_y(
         &mut self,
         to: u64,
         duration_ms: u64,
         opts: Option<crate::animation::AnimationOptions>,
     ) -> crate::animation::Animation {
-        return crate::animation::Animation::new(self.idx, FIELD_Y, self.y, to, duration_ms, opts);
+        let anim =
+            crate::animation::Animation::new(self.idx, FIELD_Y, self.y, to, duration_ms, opts);
+        self.y = to;
+        return anim;
+    }
+
+    pub fn set_y(&mut self, to: u64) -> crate::animation::AnimationFrame {
+        let anim = crate::animation::AnimationFrame::new(self.idx, FIELD_Y, to);
+        self.y = to;
+        return anim;
     }
 
     pub fn handle_frame(&mut self, frame: crate::animation::AnimationFrame) {
