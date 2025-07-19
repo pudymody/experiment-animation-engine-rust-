@@ -24,7 +24,7 @@ impl Default for Circle {
 
             radius: 20,
 
-            background: [0, 0, 0, 255],
+            background: crate::colors::BLACK,
         };
     }
 }

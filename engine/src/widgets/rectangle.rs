@@ -27,7 +27,7 @@ impl Default for Rectangle {
             width: 20,
             height: 20,
 
-            background: [0, 0, 0, 255],
+            background: crate::colors::BLACK,
         };
     }
 }

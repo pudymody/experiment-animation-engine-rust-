@@ -1,4 +1,5 @@
 pub mod animation;
+pub mod colors;
 pub mod player;
 pub mod scene;
 pub mod types;

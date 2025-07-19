@@ -32,7 +32,7 @@ fn main() {
             }),
         ));
         animations.push(rect.animate_background(
-            [255, 0, 0, 255],
+            engine::colors::RED,
             1000,
             Some(engine::animation::AnimationOptions {
                 easing: Some(ezing::cubic_inout),
@@ -55,7 +55,7 @@ fn main() {
             }),
         ));
         animations.push(rect.animate_background(
-            [0, 255, 0, 255],
+            engine::colors::GREEN,
             1000,
             Some(engine::animation::AnimationOptions {
                 easing: Some(ezing::cubic_inout),
@@ -78,7 +78,7 @@ fn main() {
             }),
         ));
         animations.push(rect.animate_background(
-            [0, 0, 255, 255],
+            engine::colors::BLUE,
             1000,
             Some(engine::animation::AnimationOptions {
                 easing: Some(ezing::cubic_inout),
@@ -101,7 +101,7 @@ fn main() {
             }),
         ));
         animations.push(rect.animate_background(
-            [0, 0, 0, 255],
+            engine::colors::BLACK,
             1000,
             Some(engine::animation::AnimationOptions {
                 easing: Some(ezing::cubic_inout),

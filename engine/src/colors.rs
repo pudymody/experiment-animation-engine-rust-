@@ -1,0 +1,16 @@
+pub const BLACK: [u8; 4] = [0, 0, 0, 255];
+pub const SILVER: [u8; 4] = [192, 192, 192, 255];
+pub const GRAY: [u8; 4] = [128, 128, 128, 255];
+pub const WHITE: [u8; 4] = [255, 255, 255, 255];
+pub const MAROON: [u8; 4] = [128, 0, 0, 255];
+pub const RED: [u8; 4] = [255, 0, 0, 255];
+pub const PURPLE: [u8; 4] = [128, 0, 128, 255];
+pub const FUCHSIA: [u8; 4] = [255, 0, 255, 255];
+pub const GREEN: [u8; 4] = [0, 128, 0, 255];
+pub const LIME: [u8; 4] = [0, 255, 0, 255];
+pub const OLIVE: [u8; 4] = [128, 128, 0, 255];
+pub const YELLOW: [u8; 4] = [255, 255, 0, 255];
+pub const NAVY: [u8; 4] = [0, 0, 128, 255];
+pub const BLUE: [u8; 4] = [0, 0, 255, 255];
+pub const TEAL: [u8; 4] = [0, 128, 128, 255];
+pub const AQUA: [u8; 4] = [0, 255, 255, 255];
