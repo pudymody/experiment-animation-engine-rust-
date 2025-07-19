@@ -41,6 +41,8 @@ impl<'a> ExporterTinySkia<'a> {
         let mut ffmpeg_stdin = ffmpeg.stdin.as_ref().ok_or("could not get ffmpeg stdin")?;
         let mut writer = std::io::BufWriter::new(&mut ffmpeg_stdin);
 
+        let total_frames = self.player.num_frames();
+
         while let Some(f) = self.player.next_frame() {
             self.skia.fill(tiny_skia::Color::WHITE);
             for w in f {
@@ -75,6 +77,7 @@ impl<'a> ExporterTinySkia<'a> {
                 .write_all(self.skia.data())
                 .map_err(|err| err.to_string())?;
             self.current_frame += 1;
+            println!("{}/{}", self.current_frame, total_frames);
         }
 
         drop(writer);
