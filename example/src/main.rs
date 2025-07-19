@@ -88,6 +88,29 @@ fn main() {
     }
     my_scene.animate(animations.as_mut_slice());
 
+    for i in 0..total {
+        let rect = rects.get_mut(i as usize).unwrap();
+        animations.push(rect.animate_height(
+            1080 - gap * 2,
+            1000,
+            Some(engine::animation::AnimationOptions {
+                easing: Some(ezing::cubic_inout),
+                fps: None,
+                delay_ms: None,
+            }),
+        ));
+        animations.push(rect.animate_background(
+            [0, 0, 0, 255],
+            1000,
+            Some(engine::animation::AnimationOptions {
+                easing: Some(ezing::cubic_inout),
+                fps: None,
+                delay_ms: Some(100 * i),
+            }),
+        ));
+    }
+    my_scene.animate(animations.as_mut_slice());
+
     let mut player = engine::player::ForwardPlayer::new(&my_scene);
 
     let mut exporter = exporter_tinyskia::ExporterTinySkia::new(&mut player);
