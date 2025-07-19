@@ -47,7 +47,12 @@ impl<'a> ExporterTinySkia<'a> {
                 match w {
                     engine::widgets::Widget::Rectangle(rect) => {
                         let mut paint = tiny_skia::Paint::default();
-                        paint.set_color(tiny_skia::Color::BLACK);
+                        paint.set_color_rgba8(
+                            rect.background[0],
+                            rect.background[1],
+                            rect.background[2],
+                            rect.background[3],
+                        );
 
                         let skia_rect = tiny_skia::Rect::from_xywh(
                             rect.x as f32,

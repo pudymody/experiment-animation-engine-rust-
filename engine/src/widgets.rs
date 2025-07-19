@@ -2,6 +2,7 @@ const FIELD_X: &str = "x";
 const FIELD_Y: &str = "y";
 const FIELD_WIDTH: &str = "width";
 const FIELD_HEIGHT: &str = "height";
+const FIELD_BACKGROUND: &str = "background";
 
 #[derive(Clone, Debug)]
 pub struct Rectangle {
@@ -11,6 +12,8 @@ pub struct Rectangle {
 
     pub width: u64,
     pub height: u64,
+
+    pub background: crate::types::Color,
 }
 
 impl Default for Rectangle {
@@ -23,6 +26,8 @@ impl Default for Rectangle {
 
             width: 20,
             height: 20,
+
+            background: [0, 0, 0, 255],
         };
     }
 }
@@ -34,8 +39,14 @@ impl Rectangle {
         duration_ms: u64,
         opts: Option<crate::animation::AnimationOptions>,
     ) -> crate::animation::Animation {
-        let anim =
-            crate::animation::Animation::new(self.idx, FIELD_X, self.x, to, duration_ms, opts);
+        let anim = crate::animation::Animation::new_number(
+            self.idx,
+            FIELD_X,
+            self.x,
+            to,
+            duration_ms,
+            opts,
+        );
         self.x = to;
         return anim;
     }
@@ -46,8 +57,14 @@ impl Rectangle {
         duration_ms: u64,
         opts: Option<crate::animation::AnimationOptions>,
     ) -> crate::animation::Animation {
-        let anim =
-            crate::animation::Animation::new(self.idx, FIELD_Y, self.y, to, duration_ms, opts);
+        let anim = crate::animation::Animation::new_number(
+            self.idx,
+            FIELD_Y,
+            self.y,
+            to,
+            duration_ms,
+            opts,
+        );
         self.y = to;
         return anim;
     }
@@ -58,7 +75,7 @@ impl Rectangle {
         duration_ms: u64,
         opts: Option<crate::animation::AnimationOptions>,
     ) -> crate::animation::Animation {
-        let anim = crate::animation::Animation::new(
+        let anim = crate::animation::Animation::new_number(
             self.idx,
             FIELD_WIDTH,
             self.width,
@@ -76,7 +93,7 @@ impl Rectangle {
         duration_ms: u64,
         opts: Option<crate::animation::AnimationOptions>,
     ) -> crate::animation::Animation {
-        let anim = crate::animation::Animation::new(
+        let anim = crate::animation::Animation::new_number(
             self.idx,
             FIELD_HEIGHT,
             self.height,
@@ -87,6 +104,23 @@ impl Rectangle {
         self.height = to;
         return anim;
     }
+    pub fn animate_background(
+        &mut self,
+        to: crate::types::Color,
+        duration_ms: u64,
+        opts: Option<crate::animation::AnimationOptions>,
+    ) -> crate::animation::Animation {
+        let anim = crate::animation::Animation::new_color(
+            self.idx,
+            FIELD_BACKGROUND,
+            self.background,
+            to,
+            duration_ms,
+            opts,
+        );
+        self.background = to;
+        return anim;
+    }
 
     pub fn handle_frame(&mut self, frame: crate::animation::AnimationFrame) {
         match frame.field() {
@@ -94,6 +128,7 @@ impl Rectangle {
             FIELD_Y => self.y = frame.value().into(),
             FIELD_WIDTH => self.width = frame.value().into(),
             FIELD_HEIGHT => self.height = frame.value().into(),
+            FIELD_BACKGROUND => self.background = frame.value().into(),
             _ => panic!("Invalid field name ({:?}) for rectangle", frame.field()),
         }
     }
