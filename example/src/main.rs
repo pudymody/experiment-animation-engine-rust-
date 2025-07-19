@@ -4,16 +4,17 @@ fn main() {
     let total = 5;
     let gap = 10;
     let rect_width: u64 = (my_scene.width() - (total + 1) * gap) / total;
-    let mut rects: Vec<engine::widgets::Rectangle> = Vec::with_capacity(total as usize);
+    let mut rects: Vec<engine::widgets::Circle> = Vec::with_capacity(total as usize);
     let mut animations: Vec<engine::animation::Animation> = Vec::with_capacity(total as usize);
 
     for i in 0..total {
-        let mut rect = engine::widgets::Rectangle::default();
-        rect.width = rect_width;
-        rect.height = 200;
-        rect.y = 1080 - gap - rect.height;
+        let mut rect = engine::widgets::Circle::default();
+        // rect.width = rect_width;
+        // rect.height = 200;
+        rect.radius = 200;
+        rect.y = 1080 - gap - rect.radius;
         rect.x = gap + (rect_width + gap) * i;
-        my_scene.add_rectangle(&mut rect);
+        my_scene.add_circle(&mut rect);
 
         rects.push(rect);
     }
@@ -45,7 +46,7 @@ fn main() {
     for i in 0..total {
         let rect = rects.get_mut(i as usize).unwrap();
         animations.push(rect.animate_y(
-            1080 - gap - rect.height,
+            1080 - gap - rect.radius,
             1000,
             Some(engine::animation::AnimationOptions {
                 easing: Some(ezing::cubic_inout),
@@ -90,7 +91,7 @@ fn main() {
 
     for i in 0..total {
         let rect = rects.get_mut(i as usize).unwrap();
-        animations.push(rect.animate_height(
+        animations.push(rect.animate_radius(
             1080 - gap * 2,
             1000,
             Some(engine::animation::AnimationOptions {

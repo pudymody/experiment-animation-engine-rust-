@@ -89,4 +89,17 @@ impl Scene {
                 rect.clone(),
             )));
     }
+
+    pub fn add_circle(&mut self, circle: &mut crate::widgets::Circle) {
+        let idx = self.idx;
+        circle.idx = idx;
+        self.idx += 1;
+
+        self.animations
+            .last_mut()
+            .expect("tried to get current frame but objects is empty")
+            .push(Action::Create(crate::widgets::Widget::Circle(
+                circle.clone(),
+            )));
+    }
 }

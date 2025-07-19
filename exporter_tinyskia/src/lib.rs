@@ -71,6 +71,30 @@ impl<'a> ExporterTinySkia<'a> {
                             None,
                         );
                     }
+                    engine::widgets::Widget::Circle(circle) => {
+                        let mut paint = tiny_skia::Paint::default();
+                        paint.set_color_rgba8(
+                            circle.background[0],
+                            circle.background[1],
+                            circle.background[2],
+                            circle.background[3],
+                        );
+
+                        let skia_circle = tiny_skia::PathBuilder::from_circle(
+                            circle.x as f32,
+                            circle.y as f32,
+                            circle.radius as f32,
+                        )
+                        .ok_or("could not build rect")?;
+
+                        self.skia.fill_path(
+                            &skia_circle,
+                            &paint,
+                            tiny_skia::FillRule::Winding,
+                            tiny_skia::Transform::identity(),
+                            None,
+                        );
+                    }
                 }
             }
             writer
