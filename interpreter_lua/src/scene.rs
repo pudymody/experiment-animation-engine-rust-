@@ -1,5 +1,10 @@
 pub struct Scene(pub engine::scene::Scene);
 impl mlua::UserData for Scene {
+    fn add_fields<F: mlua::UserDataFields<Self>>(fields: &mut F) {
+        fields.add_field_method_get("width", |_, this| Ok(this.0.width()));
+        fields.add_field_method_get("height", |_, this| Ok(this.0.height()));
+    }
+
     fn add_methods<M: mlua::UserDataMethods<Self>>(methods: &mut M) {
         methods.add_method("new_rectangle", |_, _, _: ()| {
             return Ok(crate::rectangle::Rectangle(
