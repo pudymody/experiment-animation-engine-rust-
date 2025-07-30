@@ -37,7 +37,7 @@ impl Rectangle {
         &mut self,
         to: u64,
         duration_ms: u64,
-        opts: Option<crate::animation::AnimationOptions>,
+        opts: crate::animation::AnimationOptions,
     ) -> crate::animation::Animation {
         let anim = crate::animation::Animation::new_number(
             self.idx,
@@ -55,7 +55,7 @@ impl Rectangle {
         &mut self,
         to: u64,
         duration_ms: u64,
-        opts: Option<crate::animation::AnimationOptions>,
+        opts: crate::animation::AnimationOptions,
     ) -> crate::animation::Animation {
         let anim = crate::animation::Animation::new_number(
             self.idx,
@@ -73,7 +73,7 @@ impl Rectangle {
         &mut self,
         to: u64,
         duration_ms: u64,
-        opts: Option<crate::animation::AnimationOptions>,
+        opts: crate::animation::AnimationOptions,
     ) -> crate::animation::Animation {
         let anim = crate::animation::Animation::new_number(
             self.idx,
@@ -91,7 +91,7 @@ impl Rectangle {
         &mut self,
         to: u64,
         duration_ms: u64,
-        opts: Option<crate::animation::AnimationOptions>,
+        opts: crate::animation::AnimationOptions,
     ) -> crate::animation::Animation {
         let anim = crate::animation::Animation::new_number(
             self.idx,
@@ -108,7 +108,7 @@ impl Rectangle {
         &mut self,
         to: crate::types::Color,
         duration_ms: u64,
-        opts: Option<crate::animation::AnimationOptions>,
+        opts: crate::animation::AnimationOptions,
     ) -> crate::animation::Animation {
         let anim = crate::animation::Animation::new_color(
             self.idx,

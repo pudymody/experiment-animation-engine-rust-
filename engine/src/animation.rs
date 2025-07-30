@@ -63,17 +63,29 @@ pub struct Animation {
 }
 
 pub struct AnimationOptions {
-    pub easing: Option<Easing>,
-    pub fps: Option<u64>,
-    pub delay_ms: Option<u64>,
+    pub easing: Easing,
+    pub fps: u64,
+    pub delay_ms: u64,
+}
+
+impl AnimationOptions {
+    pub fn set_easing(&mut self, function: Easing) {
+        self.easing = function;
+    }
+    pub fn set_fps(&mut self, fps: u64) {
+        self.fps = fps;
+    }
+    pub fn set_delay_ms(&mut self, delay_ms: u64) {
+        self.delay_ms = delay_ms;
+    }
 }
 
 impl Default for AnimationOptions {
     fn default() -> AnimationOptions {
         return AnimationOptions {
-            easing: Some(easing_linear),
-            fps: Some(60),
-            delay_ms: Some(0),
+            easing: easing_linear,
+            fps: 60,
+            delay_ms: 0,
         };
     }
 }
@@ -85,24 +97,19 @@ impl Animation {
         from: u64,
         to: u64,
         duration_ms: u64,
-        opts: Option<AnimationOptions>,
+        opts: AnimationOptions,
     ) -> Self {
-        let options = opts.unwrap_or_default();
-        let fps = options.fps.unwrap_or(60);
-        let delay_ms = options.delay_ms.unwrap_or(0);
-        let easing = options.easing.unwrap_or(easing_linear);
-
         return Animation {
             idx: idx,
             from: Value::Number(from),
             to: Value::Number(to),
             field: field,
             current: 0,
-            fps: fps,
-            total: (duration_ms * fps) / 1000,
+            fps: opts.fps,
+            total: (duration_ms * opts.fps) / 1000,
             current_delay: 0,
-            total_delay: (delay_ms * fps) / 1000,
-            easing: easing,
+            total_delay: (opts.delay_ms * opts.fps) / 1000,
+            easing: opts.easing,
         };
     }
 
@@ -112,24 +119,19 @@ impl Animation {
         from: crate::types::Color,
         to: crate::types::Color,
         duration_ms: u64,
-        opts: Option<AnimationOptions>,
+        opts: AnimationOptions,
     ) -> Self {
-        let options = opts.unwrap_or_default();
-        let fps = options.fps.unwrap_or(60);
-        let delay_ms = options.delay_ms.unwrap_or(0);
-        let easing = options.easing.unwrap_or(easing_linear);
-
         return Animation {
             idx: idx,
             from: Value::Color(from),
             to: Value::Color(to),
             field: field,
             current: 0,
-            fps: fps,
-            total: (duration_ms * fps) / 1000,
+            fps: opts.fps,
+            total: (duration_ms * opts.fps) / 1000,
             current_delay: 0,
-            total_delay: (delay_ms * fps) / 1000,
-            easing: easing,
+            total_delay: (opts.delay_ms * opts.fps) / 1000,
+            easing: opts.easing,
         };
     }
 }
