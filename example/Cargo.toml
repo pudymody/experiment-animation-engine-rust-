@@ -6,4 +6,5 @@ edition = "2024"
 [dependencies]
 engine = { path = "../engine" }
 exporter_tinyskia = { path = "../exporter_tinyskia" }
+interpreter_lua = { path = "../interpreter_lua" }
 ezing = "0.2.1"
