@@ -45,6 +45,7 @@ impl AnimationFrame {
 pub type Easing = fn(f64) -> f64;
 pub type Step = fn(from: u64, easing: f64, to: u64) -> u64;
 
+#[derive(Debug, Clone, Copy)]
 pub struct Animation {
     idx: crate::types::Idx,
     from: Value,

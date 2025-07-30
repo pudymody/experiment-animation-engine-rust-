@@ -4,7 +4,7 @@ const FIELD_WIDTH: &str = "width";
 const FIELD_HEIGHT: &str = "height";
 const FIELD_BACKGROUND: &str = "background";
 
-#[derive(Clone, Debug)]
+#[derive(Copy, Clone, Debug)]
 pub struct Rectangle {
     pub idx: crate::types::Idx,
     pub x: u64,
