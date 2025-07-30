@@ -21,7 +21,7 @@ impl<'a> ExporterTinySkia<'a> {
         };
     }
 
-    pub fn export(&mut self) -> Result<(), String> {
+    pub fn export(&mut self, file: &str) -> Result<(), String> {
         let size_arg = format!("{}x{}", self.player.width(), self.player.height());
         let mut ffmpeg = std::process::Command::new("ffmpeg")
             .args(["-hide_banner", "-loglevel", "error"])
@@ -35,7 +35,7 @@ impl<'a> ExporterTinySkia<'a> {
             .args(["-profile:v", "high"])
             .args(["-pix_fmt", "yuv420p"])
             .args(["-movflags", "+faststart"])
-            .arg("out.mp4")
+            .arg(file)
             .stdin(std::process::Stdio::piped())
             .spawn()
             .map_err(|err| err.to_string())?;
