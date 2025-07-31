@@ -20,6 +20,18 @@ impl mlua::UserData for Scene {
             },
         );
 
+        methods.add_method("new_circle", |_, _, _: ()| {
+            return Ok(crate::circle::Circle(engine::widgets::Circle::default()));
+        });
+
+        methods.add_method_mut(
+            "add_circle",
+            |_, scene: &mut Scene, mut value: mlua::UserDataRefMut<crate::circle::Circle>| {
+                scene.0.add_circle(&mut value.0);
+                return Ok(());
+            },
+        );
+
         methods.add_method_mut("wait", |_, scene: &mut Scene, duration: u64| {
             scene.0.wait(duration);
             return Ok(());

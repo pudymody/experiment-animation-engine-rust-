@@ -1,4 +1,5 @@
 mod animation;
+mod circle;
 mod rectangle;
 mod scene;
 

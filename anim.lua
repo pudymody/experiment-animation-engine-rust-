@@ -103,4 +103,19 @@ function draw(scene)
 	)
 
 	scene:wait(1000)
+
+	c = scene:new_circle()
+	c.radius = 0
+	c.background =	colors.aqua 
+	c.x = scene.width / 2
+	c.y = scene.height / 2
+	scene:add_circle(c)
+
+	scene:animate(
+		c:animate_radius{
+			to = math.sqrt(scene.width * scene.width + scene.height * scene.height),
+			duration_ms = 1000,
+			easing = "cubic_inout"
+		}
+	)
 end

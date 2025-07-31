@@ -3,7 +3,7 @@ const FIELD_Y: &str = "y";
 const FIELD_RADIUS: &str = "radius";
 const FIELD_BACKGROUND: &str = "background";
 
-#[derive(Clone, Debug)]
+#[derive(Copy, Clone, Debug)]
 pub struct Circle {
     pub idx: crate::types::Idx,
     pub x: u64,
