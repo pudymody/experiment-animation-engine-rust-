@@ -1,13 +1,13 @@
 use std::io::Write;
 
 pub struct ExporterTinySkia<'a> {
-    player: &'a mut engine::player::ForwardPlayer<'a>,
+    scene: &'a engine::scene::Scene,
     skia: tiny_skia::Pixmap,
     current_frame: u64,
 }
 
 impl<'a> ExporterTinySkia<'a> {
-    pub fn new(player: &'a mut engine::player::ForwardPlayer<'a>) -> Self {
+    pub fn new(player: &'a engine::scene::Scene) -> Self {
         let pixmap = tiny_skia::Pixmap::new(
             player.width().try_into().unwrap(),
             player.height().try_into().unwrap(),
@@ -15,14 +15,14 @@ impl<'a> ExporterTinySkia<'a> {
         .unwrap();
 
         return ExporterTinySkia {
-            player: player,
+            scene: player,
             skia: pixmap,
             current_frame: 0,
         };
     }
 
     pub fn export(&mut self, file: &str) -> Result<(), String> {
-        let size_arg = format!("{}x{}", self.player.width(), self.player.height());
+        let size_arg = format!("{}x{}", self.scene.width(), self.scene.height());
         let mut ffmpeg = std::process::Command::new("ffmpeg")
             .args(["-hide_banner", "-loglevel", "error"])
             .args(["-f", "rawvideo"])
@@ -41,9 +41,9 @@ impl<'a> ExporterTinySkia<'a> {
             .map_err(|err| err.to_string())?;
         let mut ffmpeg_stdin = ffmpeg.stdin.as_ref().ok_or("could not get ffmpeg stdin")?;
         let mut writer = std::io::BufWriter::new(&mut ffmpeg_stdin);
-        let total_frames = self.player.num_frames();
+        let total_frames = self.scene.num_frames();
 
-        while let Some(f) = self.player.next_frame() {
+        for f in self.scene.frames() {
             self.skia.fill(tiny_skia::Color::WHITE);
             for w in f {
                 match w {

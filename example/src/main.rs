@@ -12,9 +12,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let scene = interpreter_lua::from_str(&file)?;
     println!("Scene generated");
-    let mut player = engine::player::ForwardPlayer::new(&scene);
 
-    let mut exporter = exporter_tinyskia::ExporterTinySkia::new(&mut player);
+    let mut exporter = exporter_tinyskia::ExporterTinySkia::new(&scene);
     exporter.export(&output)?;
 
     return Ok(());

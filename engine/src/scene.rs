@@ -32,12 +32,33 @@ impl Scene {
         return self.height;
     }
 
-    pub fn frames(&self) -> &Vec<Vec<Action>> {
-        return &self.animations;
+    pub fn num_frames(&self) -> usize {
+        return self.animations.len();
     }
 
-    pub fn count_objects(&self) -> usize {
-        return self.idx;
+    pub fn frames(&self) -> Vec<Vec<crate::widgets::Widget>> {
+        let mut all_frames = Vec::with_capacity(self.animations.len());
+        let mut objects: Vec<crate::widgets::Widget> = Vec::with_capacity(self.idx);
+
+        for frame in self.animations.iter() {
+            for a in frame {
+                match a {
+                    crate::scene::Action::Animate(a) => {
+                        objects
+                            .get_mut(a.id())
+                            .expect("tried to get object with an id that doesnt exist")
+                            .handle_frame(*a);
+                    }
+
+                    crate::scene::Action::Create(obj) => {
+                        objects.push(obj.clone());
+                    }
+                }
+            }
+            all_frames.push(objects.clone());
+        }
+
+        return all_frames;
     }
 
     pub fn animate(&mut self, upds: &mut [crate::animation::Animation]) {
